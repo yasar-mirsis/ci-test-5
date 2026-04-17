@@ -6,7 +6,7 @@ import { requestLogger, errorHandler } from './middleware';
 /**
  * Creates the Express application with route configuration
  */
-function createApp(): Express {
+export function createApp(): Express {
   const app: Express = express();
 
   // Request logger middleware (NFR-06)
@@ -29,7 +29,7 @@ function createApp(): Express {
 /**
  * Creates and configures the HTTP server
  */
-function createServer(app: Express): http.Server {
+export function createServer(app: Express): http.Server {
   const server = http.createServer(app);
   return server;
 }
@@ -37,7 +37,7 @@ function createServer(app: Express): http.Server {
 /**
  * Gracefully shuts down the server
  */
-function shutdown(server: http.Server): void {
+export function shutdown(server: http.Server): void {
   console.log('Shutting down gracefully...');
   server.close(() => {
     console.log('Server closed.');
