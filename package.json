@@ -7,7 +7,9 @@
     "start": "node dist/index.js",
     "dev": "ts-node src/index.ts",
     "build": "tsc",
-    "test": "echo \"No tests configured\" && exit 0"
+    "test": "npx tsx --test 'src/**/*.test.ts'",
+    "test:routes": "npx tsx --test src/routes/hello.test.ts",
+    "test:index": "npx tsx --test src/index.test.ts"
   },
   "keywords": [
     "rest",
@@ -24,6 +26,7 @@
     "@types/express": "^4.17.25",
     "@types/node": "^20.19.39",
     "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
     "typescript": "^5.3.2"
   }
 }
