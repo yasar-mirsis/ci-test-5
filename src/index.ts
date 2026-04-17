@@ -1,12 +1,7 @@
 import express, { Express, Request, Response, NextFunction } from 'express';
 import http from 'http';
-
-/**
- * Hello World response interface
- */
-interface HelloResponse {
-  message: string;
-}
+import { defineHelloRouter } from './routes/hello';
+import { requestLogger, errorHandler } from './middleware';
 
 /**
  * Creates the Express application with route configuration
@@ -15,23 +10,10 @@ function createApp(): Express {
   const app: Express = express();
 
   // Request logger middleware (NFR-06)
-  app.use((req: Request, res: Response, next: NextFunction) => {
-    console.log(`${new Date().toISOString()} - ${req.method} ${req.path}`);
-    next();
-  });
+  app.use(requestLogger);
 
-  // GET /hello endpoint (FR-01, FR-02, FR-03)
-  app.get('/hello', (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const response: HelloResponse = {
-        message: 'Hello, World!'
-      };
-      res.setHeader('Content-Type', 'application/json');
-      res.status(200).json(response);
-    } catch (error) {
-      next(error);
-    }
-  });
+  // Register the hello router (FR-01, FR-02, FR-03)
+  app.use(defineHelloRouter());
 
   // Handle undefined routes (EC-04)
   app.use((req: Request, res: Response, next: NextFunction) => {
@@ -39,10 +21,7 @@ function createApp(): Express {
   });
 
   // Error handler middleware (NFR-05)
-  app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
-    console.error(`Error: ${err.message}`);
-    res.status(500).json({ error: 'Internal Server Error' });
-  });
+  app.use(errorHandler);
 
   return app;
 }
